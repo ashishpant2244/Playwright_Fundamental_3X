@@ -11,21 +11,21 @@ test.use(
 
 
 test("go directly to dashboard — Test1", async ({ page }) => {
-    await page.goto("https://app.wingify.com/#/dashboard?accountId=1281316");
+    await page.goto("https://app.wingify.com/#/dashboard/get-started?accountId=1295138");
     await expect(page).toHaveURL(/dashboard/);
     console.log("Dashboard loaded — no login needed ✅");
     await page.waitForTimeout(3000);
 });
 
 test("go directly to dashboard2 — Test2", async ({ page }) => {
-    await page.goto("https://app.wingify.com/#/dashboard?accountId=1281316");
+    await page.goto("https://app.wingify.com/#/dashboard/get-started?accountId=1295138");
     await expect(page).toHaveURL(/dashboard/);
     console.log("Dashboard loaded — no login needed ✅");
     await page.waitForTimeout(3000);
 });
 
 test("go directly to dashboard3 — Test3", async ({ page }) => {
-    await page.goto("https://app.wingify.com/#/dashboard/get-started");
+    await page.goto("https://app.wingify.com/#/dashboard/get-started?accountId=1295138");
     await expect(page).toHaveURL(/dashboard/);
     console.log("Dashboard loaded — no login needed ✅");
     await page.waitForTimeout(3000);

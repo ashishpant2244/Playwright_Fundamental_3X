@@ -7,6 +7,13 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 
+# Generated reports and run artifacts (rebuilt on every run)
+/allure-report/
+/allure-results/
+/tta-report/
+/reports/
+run*.txt
+
 # Command Code tooling
 .commandcode/
 

@@ -11,6 +11,9 @@ This repository contains beginner-to-intermediate Playwright examples covering c
 - Test annotations (`skip`, `only`, `fail`, `fixme`, `slow`) and `describe` blocks
 - Locators, `getByRole` queries and navigation options (`waitUntil`, `referer`, `timeout`)
 - Reusing an authenticated session with `storageState`
+- Handling multiple matched elements and filtering locators
+- Reading HTML web tables, including paginated ones
+- Reporting with [Allure](https://allurereport.org/) plus a custom TTA HTML reporter
 
 ## Prerequisites
 
@@ -109,6 +112,35 @@ instead of logging in for every test.
    npx playwright test tests/04_Session_Storage/232_TestWingify.spec.ts
    ```
 
+## Reporting
+
+`playwright.config.ts` wires up two reporters: the built-in `line` reporter and
+`allure-playwright`. Generated output is gitignored and rebuilt on every run.
+
+### Allure
+
+```bash
+npx playwright test
+npx allure generate ./allure-results --clean -o ./allure-report
+npx allure open ./allure-report
+```
+
+### Custom TTA reporter
+
+`utils/CustomReporter.ts` renders a self-contained HTML report into `tta-report/`
+with tabs for test results, AI data, AI verdicts, self-heal suggestions and flaky
+analysis. Pass it explicitly to a run:
+
+```bash
+npx playwright test --reporter=./utils/CustomReporter.ts
+```
+
+`tests/05_Allure_Reporting/234_Media_Custom_Report.spec.ts` also captures a
+screenshot, video and trace per test so the report has media to render.
+
+> The AI tabs (RCA verdicts, flaky summaries) are stubbed in this fundamentals
+> repo — `ai/config/providers.ts` reports no API key, so those passes are skipped.
+
 ## Commit & Push in One Command
 
 A small helper does `git add -A`, commits and pushes:
@@ -128,7 +160,16 @@ npm run go
 │   ├── 01_Basics/                  # BCP, test options, first tests & codegen
 │   ├── 02_TestAnnotations/         # skip / only / fail / fixme / slow, describe
 │   ├── 03_Locator_Commands/        # locators, getByRole, navigation options
-│   └── 04_Session_Storage/         # storageState-based session reuse
+│   ├── 04_Session_Storage/         # storageState-based session reuse
+│   ├── 05_Allure_Reporting/        # Allure + custom TTA reporter
+│   ├── 06_Multiple_Element_Filter/ # handling many matched elements
+│   └── 07_WebTables/               # reading & paginating HTML tables
+├── utils/
+│   ├── CustomReporter.ts           # custom TTA HTML reporter
+│   └── selfHeal.ts                 # self-heal report types
+├── ai/
+│   ├── agents/                     # RCA + flaky-analysis agents
+│   └── config/providers.ts         # LLM provider config (stubbed)
 ├── scripts/
 │   └── go.mjs                      # "npm run go" commit + push helper
 ├── .env.example                    # Template for local credentials
@@ -166,6 +207,32 @@ npm run go
 
 - `231_SessionStorage.ts` — script that logs in and saves `user-session.json`.
 - `232_TestWingify.spec.ts` — tests that reuse the saved session.
+
+### `tests/05_Allure_Reporting/`
+
+- `232_TestWingify.spec.ts` — reuses the saved session and asserts the dashboard loads.
+- `233_Custom_Report_TestWingify.spec.ts` — same checks, intended for the custom TTA reporter.
+- `234_Media_Custom_Report.spec.ts` — captures screenshot, video and trace plus a named
+  attachment per test, using `test.step` for readable steps.
+
+### `tests/06_Multiple_Element_Filter/`
+
+- `235_ME.spec.ts` — `allInnerTexts()` to list matched links, filter by text, click a match,
+  then read every `href` with `all()`.
+- `236_ME.spec.ts` — `locator.all()` to iterate elements and read attributes.
+
+### `tests/07_WebTables/`
+
+- `236_WebTable.spec.ts` — starting point for the web-table exercises.
+- `237_TestCase.spec.ts` — iterating rows of a simple table and logging each row's cells.
+- `238_TestCase.spec.ts` — building a dynamic XPath to find a cell, then reading its
+  `following-sibling` (locating a person's country).
+- `239_TestCase.spec.ts` — `locator.filter({ hasText })` to target a specific link and
+  assert its `href`.
+- `240_TestCase.spec.ts` — combining `tr:has(td:text(...))` to click a row's checkbox.
+- `241_WebTable_Pagination.spec.ts` — paging with a `while` loop until the target row appears.
+- `242_WebTable_Pagination.spec.ts` — the same pagination extracted into a reusable
+  `findRowByName` helper.
 
 ## License
 
