@@ -13,6 +13,14 @@ This repository contains beginner-to-intermediate Playwright examples covering c
 - Reusing an authenticated session with `storageState`
 - Handling multiple matched elements and filtering locators
 - Reading HTML web tables, including paginated ones
+- Select / custom dropdowns, iframes (including nested), hover, drag & drop and keyboard actions
+- JavaScript alerts, SVG elements and Shadow DOM
+- File upload (single, multiple, mixed and cross-directory), file download and scrolling
+- Web-first `expect` assertions, soft assertions and negation
+- Test hooks (`beforeAll`, `beforeEach`, `afterEach`, `afterAll`), tags and annotations
+- Data-driven testing from JSON, CSV, Excel, YAML, MySQL and Faker
+- Page Object Model (POM) with reusable page classes
+- Calendar / date picker handling and multiple tab / window handling
 - Reporting with [Allure](https://allurereport.org/) plus a custom TTA HTML reporter
 
 ## Prerequisites
@@ -163,10 +171,28 @@ npm run go
 │   ├── 04_Session_Storage/         # storageState-based session reuse
 │   ├── 05_Allure_Reporting/        # Allure + custom TTA reporter
 │   ├── 06_Multiple_Element_Filter/ # handling many matched elements
-│   └── 07_WebTables/               # reading & paginating HTML tables
+│   ├── 07_WebTables/               # reading & paginating HTML tables
+│   ├── 08_Web_Select_Frames_Iframe/# native/custom dropdowns
+│   ├── 09_Frame_Iframe/            # iframes, frameworks and nested iframes
+│   ├── 10_Keyboard_Hover_Drag_Drop_Calender/ # hover, drag & drop, keyboard
+│   ├── 11_JS_Alerts/               # alert / confirm / prompt dialogs
+│   ├── 12_Handle_SVG/              # locating and interacting with SVG elements
+│   ├── 13_Shadow_DOM/              # shadow DOM locators
+│   ├── 14_FileUpload/              # single, multiple, mixed and external uploads
+│   ├── 15_File_Download/           # download events and saveAs
+│   ├── 16_Scroll_toElement/        # scrollIntoView, lazy scroll, AbortSignal
+│   ├── 17_Expect_Assertions/       # expect assertions + cheat sheet
+│   ├── 18_Test_hooks/              # hooks, annotations, tags and priorities
+│   ├── 19_Data_Driven_Testing/     # JSON, CSV, Excel, YAML, MySQL, Faker, fs
+│   ├── 20_Page_Object_Model/       # POM specs + pages/ (Login, Inventory, Cart)
+│   ├── Calender_And_Date_Picker/   # calendar / date picker flows
+│   └── Multiple_Tab_And_Window_handling/ # new tab and popup window handling
+├── test-data/
+│   └── uploads/                    # shared upload fixtures (pdf, jpg, doc)
 ├── utils/
 │   ├── CustomReporter.ts           # custom TTA HTML reporter
-│   └── selfHeal.ts                 # self-heal report types
+│   ├── selfHeal.ts                 # self-heal report types
+│   └── stepScreenshot.ts           # screenshot attachment helper for test.step
 ├── ai/
 │   ├── agents/                     # RCA + flaky-analysis agents
 │   └── config/providers.ts         # LLM provider config (stubbed)
@@ -233,6 +259,106 @@ npm run go
 - `241_WebTable_Pagination.spec.ts` — paging with a `while` loop until the target row appears.
 - `242_WebTable_Pagination.spec.ts` — the same pagination extracted into a reusable
   `findRowByName` helper.
+
+### `tests/08_Web_Select_Frames_Iframe/`
+
+- `243_Select_TestCase.spec.ts` — native `<select>` dropdown handling.
+- `244_CustomDropDown_TestCase.spec.ts` — custom dropdown components.
+- `245_AdvacneCustomDropDown_TestCase.spec.ts` — advanced custom dropdown interactions.
+
+### `tests/09_Frame_Iframe/`
+
+- `246_Iframe_TestCase.spec.ts` — locating and interacting with iframes.
+- `247_Framework_TestCase.spec.ts` — `frameLocator` framework workflow.
+- `248_Nested_Iframe_TestCase.spec.ts` — nested iframe handling.
+
+### `tests/10_Keyboard_Hover_Drag_Drop_Calender/`
+
+- `249_TestCase.spec.ts` — keyboard actions with screenshots (`A.png`, etc.).
+- `250_Hover_TestCase.spec.ts` — hover menus and tooltips.
+- `251_Drag_Drop.spec.ts`, `252_Advance_Drag_Drop.spec.ts` — drag and drop interactions.
+- `253_Context_Drag_Drop.spec.ts` — context click / Kanban board drag and drop.
+
+### `tests/11_JS_Alerts/`
+
+- `254_JS_Alerts.spec.ts` — handling alert, confirm and prompt dialogs.
+
+### `tests/12_Handle_SVG/`
+
+- `255_SVG_TestCase.spec.ts` — locating SVG elements.
+- `256_SVG_Advance_TC.spec.ts` — advanced SVG interactions.
+- `257_SVG_Map_TC.spec.ts`, `258_SVG_Map_TC_Optimized.spec.ts` — SVG map handling
+  and an optimized version.
+
+### `tests/13_Shadow_DOM/`
+
+- `259_Shadow_DOM_TC.spec.ts` — locating and asserting elements inside Shadow DOM.
+
+### `tests/14_FileUpload/`
+
+- `260_FileUpload_TC.spec.ts`, `261_FileUpload_TC.spec.ts` — single file uploads.
+- `262_Multiple_FileUpload_TC.spec.ts` — multiple files at once.
+- `263_Multiple_FileUpload_Disk_TC.spec.ts` — multiple files from disk.
+- `264_Mixed_FileUpload_TC.spec.ts` — PDF, JPG and DOC uploaded together.
+- `265_FileUpload_OtherDir_TC.spec.ts` — uploads from the shared `test-data/uploads/` folder.
+
+### `tests/15_File_Download/`
+
+- `266_FileDownload_TC.spec.ts` — waiting for downloads and saving them with `saveAs`.
+
+### `tests/16_Scroll_toElement/`
+
+- `267_Scroll_TC.spec.ts` — scrolling an element into view.
+- `268_Lazy_Scroll_TC.spec.ts` — lazy-loaded page scrolling.
+- `269_Abort_Signal_Scroll_TC.spec.ts` — cancelling a wait with `AbortSignal`.
+
+### `tests/17_Expect_Assertions/`
+
+- `270_Expect1.spec.ts` to `273_Expect4.spec.ts` — web-first assertions, soft
+  assertions, negation and visible/enabled/disabled/checked checks.
+- `Expect_CheatSheet.md` — assertion reference.
+
+### `tests/18_Test_hooks/`
+
+- `274_Test.spec.ts` — `skip`, `fixme` and expected failures.
+- `275_TestHooks.spec.md`, `276_Test.spec.ts` — `test.step` and hook usage.
+- `277_Tk.spec.ts` — screenshots on failure via `testInfo`.
+- `278.td.spec.ts` — test ordering with `test.describe` hooks.
+- `279.tp.spec.ts` — test tags and priorities.
+
+### `tests/19_Data_Driven_Testing/`
+
+- `279_DDT.spec.ts`, `282_Login_DDT.spec.js` — basic inline / JSON data-driven tests.
+- `280_Users.json`, `281_TestData.json` — sample data files.
+- `283_Read_Write_FS.ts` — reading and writing files with `fs`.
+- `test-data/` — CSV, Excel, YAML, JSON and SQL seed data.
+- `util/284_DDT_JSON_ARRAY.spec.ts` — JSON array data.
+- `util/285_DDT_CSV.spec.ts` — CSV data.
+- `util/286_JSON_DDT.spec.ts` — JSON imports.
+- `util/287_DDT_EXCEL.spec.ts` — Excel spreadsheet rows.
+- `util/288_DDT_YAML.spec.ts` — YAML data.
+- `util/289_DDT_MYSQL.spec.ts` — MySQL-backed data (skipped when `MYSQL_HOST` is unset).
+- `util/290_DDT_FAKER.spec.ts` — Faker-generated test data.
+
+### `tests/20_Page_Object_Model/`
+
+- `291_No_POM.spec.ts` — inline locators without page objects.
+- `292_POM.spec.ts` — login flow using `LoginPage`.
+- `293_cart_add_assertion.spec.ts` — add an item and verify it in the cart using
+  `LoginPage`, `Inventorypage` and `Cartpage`, with `test.step` screenshots.
+- `pages/` — `LoginPage.ts`, `InventoryPage.ts` and `CartPage.ts`.
+
+### `tests/Calender_And_Date_Picker/`
+
+- `294_CalenderAndDatePicker.spec.ts` — placeholder.
+- `295_CalenderAndDatePicker_With_Variable.spec.ts` — round-trip date picker using
+  date variables.
+- `296_CalenderAndDatePicker_With_Utility.spec.ts` — placeholder.
+
+### `tests/Multiple_Tab_And_Window_handling/`
+
+- `297_Handling_New_Tab.spec.ts` — `context.waitForEvent('page')` for a new tab.
+- `298_Handling_New_Window.spec.ts` — `page.waitForEvent('popup')` for a popup window.
 
 ## License
 

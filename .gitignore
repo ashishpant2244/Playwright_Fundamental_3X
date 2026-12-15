@@ -20,3 +20,10 @@ run*.txt
 # Local secrets and saved browser sessions
 .env
 user-session.json
+
+# Generated test artifacts
+/A.png
+/ArrowLeft.png
+/O.png
+/out/
+/output.json
